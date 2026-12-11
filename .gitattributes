@@ -1,0 +1,27 @@
+# Shell scripts must always be Unix
+*.sh text eol=lf
+
+# Zsh config files
+*.zsh text eol=lf
+.zshrc text eol=lf
+
+# Dockerfiles
+Dockerfile text eol=lf
+*.Dockerfile text eol=lf
+
+# Source and config files
+Makefile text eol=lf
+*.py   text eol=lf
+*.toml text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.txt  text eol=lf
+*.csv  text eol=lf
+
+# Docs
+*.md text eol=lf
+
+# Binaries
+*.db binary
+*.sqlite binary

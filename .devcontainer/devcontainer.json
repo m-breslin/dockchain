@@ -1,0 +1,56 @@
+{
+  "name": "dockchain-devcontainer",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "redhat.vscode-yaml",
+        "streetsidesoftware.code-spell-checker",
+        "ms-azuretools.vscode-docker"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "remote.containers.enableX11Forwarding": false,
+        "terminal.integrated.fontFamily": "MesloLGS NF",
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.testing.pytestEnabled": true,
+        "[python]": { "editor.defaultFormatter": "charliermarsh.ruff" }
+      }
+    }
+  },
+
+  "postCreateCommand": ".devcontainer/postCreate.sh",
+
+  "features": {
+    // Docker CLI talking to your host's Docker, for `image:` tasks.
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
+    // Node is only here for the OpenSpec CLI.
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" },
+    // gh CLI for the gh-stack extension (stacked PRs).
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  "remoteEnv": {
+    // Owner opted out of OpenSpec's anonymous usage stats.
+    "OPENSPEC_TELEMETRY": "0"
+  },
+
+  // Keep pip's download cache between container rebuilds.
+  "mounts": [
+    "source=dockchain-pip-cache,target=/root/.cache/pip,type=volume"
+  ],
+
+  "runArgs": [
+    "--env", "DISPLAY=",
+    "--env", "WAYLAND_DISPLAY=",
+    "--env", "XDG_RUNTIME_DIR=/tmp"
+  ],
+
+  "updateRemoteUserUID": true
+}
