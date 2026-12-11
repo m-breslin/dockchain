@@ -1,0 +1,10 @@
+# ---------------------------------------------------------
+# Trivy findings we accept on purpose. Each entry needs a statement
+# saying why, and a path so it never hides the same issue elsewhere.
+# ---------------------------------------------------------
+
+misconfigurations:
+  - id: DS-0002
+    paths:
+      - ".devcontainer/Dockerfile"
+    statement: "Dev-only container. VS Code runs it as root by design; never deployed."

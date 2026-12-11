@@ -1,0 +1,54 @@
+# ---------------------------------------------------------
+# dockchain Pre-Commit Configuration
+# ---------------------------------------------------------
+# Runs repository hygiene, lint and secret checks before commits
+# are created, or on demand with `pre-commit run --all-files`.
+# ---------------------------------------------------------
+
+# Vendored files are left as their tools generate them:
+# the Powerlevel10k config and the OpenSpec and gh-stack skills.
+exclude: ^(dotfiles/zsh/\.p10k\.zsh|\.agents/skills/.*|\.claude/skills/.*)$
+
+repos:
+  # -------------------------
+  # General repository checks
+  # -------------------------
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+        exclude: ^\.devcontainer/devcontainer\.json$  # JSONC (has comments)
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=1000"]
+      - id: detect-private-key
+
+  # -------------------------
+  # Python lint and format (same ruff version as pyproject's dev extra)
+  # -------------------------
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.7
+    hooks:
+      - id: ruff-check
+      - id: ruff-format
+
+  # -------------------------
+  # Secret scanning: blocks a commit that adds a password, token or key
+  # -------------------------
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  # -------------------------
+  # GitHub Actions workflow linting (catches unsafe ${{ }} use in run steps)
+  # -------------------------
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint

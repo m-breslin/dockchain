@@ -1,0 +1,61 @@
+# ---------------------------------------------------------
+# Dependabot: weekly version-update PRs, grouped per ecosystem
+# so a week's bumps arrive as one PR each instead of dozens.
+# ---------------------------------------------------------
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
+
+  # pyproject.toml dependencies (PyYAML, click, rich, and the dev extras)
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      python-minor-and-patch:
+        update-types: [minor, patch]
+    commit-message:
+      prefix: "deps"
+
+  # The devcontainer's Python base image
+  - package-ecosystem: docker
+    directory: "/.devcontainer"
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      docker-images:
+        patterns: ["*"]
+    commit-message:
+      prefix: "docker"
+
+  # Features in devcontainer.json / devcontainer-lock.json
+  - package-ecosystem: devcontainers
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: "devcontainer"
+
+  # Hook revs in .pre-commit-config.yaml (gitleaks, actionlint, ruff, ...)
+  - package-ecosystem: pre-commit
+    directory: "/"
+    schedule:
+      interval: monthly
+    groups:
+      pre-commit-hooks:
+        patterns: ["*"]
+    commit-message:
+      prefix: "pre-commit"

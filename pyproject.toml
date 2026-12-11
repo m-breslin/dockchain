@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dockchain"
+dynamic = ["version"]
+description = "Tiny YAML ETL pipelines with run history and a barnacle mascot. Runs on a Raspberry Pi."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "dockchain contributors" }]
+keywords = ["etl", "pipeline", "orchestrator", "yaml", "raspberry-pi", "ai-agents"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Environment :: Console",
+]
+# Kept small on purpose so it installs fast on a Raspberry Pi. See CLAUDE.md before adding one.
+dependencies = [
+  "PyYAML>=6.0",
+  "click>=8.1",
+  "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff==0.17.7"]
+
+[project.urls]
+Homepage = "https://github.com/m-breslin/dockchain"
+Issues = "https://github.com/m-breslin/dockchain/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "dockchain.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+# E/W/F: errors, I: import order, B: likely bugs, UP: modern syntax, S: security (bandit)
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]  # pytest uses plain assert

@@ -1,0 +1,9 @@
+# Every PR asks the maintainer for review. Workflows, the devcontainer and
+# security settings are listed on their own so they stay owner-reviewed even
+# if more owners are added for the code later.
+*                       @m-breslin
+/.github/               @m-breslin
+/.devcontainer/         @m-breslin
+/.pre-commit-config.yaml @m-breslin
+/trivy.yaml             @m-breslin
+/.trivyignore.yaml      @m-breslin

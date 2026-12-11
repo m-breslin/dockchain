@@ -1,0 +1,23 @@
+# ---------------------------------------------------------
+# Trivy settings, shared by `make scan` and the Security workflow.
+# ---------------------------------------------------------
+
+scan:
+  scanners:
+    - vuln        # known CVEs in pyproject and other manifests
+    - misconfig   # Dockerfile mistakes
+    - secret      # second opinion behind gitleaks
+  skip-dirs:
+    - dotfiles
+
+severity:
+  - HIGH
+  - CRITICAL
+
+vulnerability:
+  # Only fail on problems a version bump can fix.
+  ignore-unfixed: true
+
+ignorefile: .trivyignore.yaml
+
+exit-code: 1
