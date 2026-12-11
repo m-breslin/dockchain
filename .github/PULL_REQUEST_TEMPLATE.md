@@ -6,11 +6,11 @@ Also include relevant motivation and context.
 
 ---
 
-## Tickets
+## Related Issues
 
-Attach any tickets from Jira that are related to this Pull Request.
+Link any related GitHub issues, OpenSpec change, or the pull requests this one is stacked on.
 
-- [KAN-##]()
+- Closes #
 
 ## Type of Change
 
@@ -31,7 +31,7 @@ Describe the tests that you ran to verify your changes.
 ## Checklist
 
 - [ ] My code follows the style guidelines and passed all linters
-- [ ] All tests from github actions have passed
+- [ ] `make pr-tests` passes locally and in GitHub Actions
 - [ ] Appropriate labels have been added to this PR
 - [ ] I have created and ran tests for my code
 - [ ] I have made corresponding changes to the documentation
