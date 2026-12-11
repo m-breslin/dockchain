@@ -1,0 +1,23 @@
+schema: spec-driven
+
+# ---------------------------------------------------------
+# OpenSpec settings. CLAUDE.md holds the coding rules; this
+# only adds what spec writing needs on top of it.
+# ---------------------------------------------------------
+
+context: |
+  dockchain is a small, public, open-source ETL orchestrator: pipelines are YAML files run from a terminal.
+  It must stay light enough to run (slowly) on a Raspberry Pi, and easy for AI agents to drive (--json output).
+  Python 3.10+. Follow CLAUDE.md for naming, docstrings and structure.
+  Decisions under "Decisions already made" in CLAUDE.md are fixed; open questions there must be asked, not picked.
+
+rules:
+  proposal:
+    - Keep it under one page; say what is out of scope
+    - Say whether the change adds a dependency, and why the standard library is not enough
+  design:
+    - Prefer the simplest design that works; no abstraction without two real uses today
+    - Include a Mermaid diagram when more than one component interacts
+  tasks:
+    - Each task is small enough for one reviewable PR (about 500 lines) or less
+    - Every task that adds behaviour includes its tests
