@@ -131,6 +131,18 @@ check: lint format-check type-check test
 
 
 # -------------------------
+# Run every check a pull request must pass (used by GitHub Actions)
+# -------------------------
+.PHONY: pr-tests
+pr-tests:
+	@echo "🔁 Running pull request checks..."
+	$(UV) sync --locked --group dev --all-extras
+	$(UV) run pre-commit run --all-files --show-diff-on-failure
+	@$(MAKE) --no-print-directory check
+	@echo "✅ Pull request checks passed!"
+
+
+# -------------------------
 # Build the Python package
 # -------------------------
 .PHONY: build
