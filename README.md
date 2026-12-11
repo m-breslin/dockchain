@@ -174,6 +174,7 @@ Dockchain uses `uv` for Python dependency management and a Makefile for common d
 | `make format` | Format source code |
 | `make type-check` | Run MyPy |
 | `make check` | Run all quality checks |
+| `make pr-tests` | Run every check required for a pull request (used by CI) |
 | `make build` | Build the Python package |
 | `make docker-build` | Build the runtime Docker image |
 
@@ -217,14 +218,14 @@ The configuration, execution engine, and preservation layer should work together
 
 Dockchain is in early development, and contributions, feedback, and architectural discussions are welcome.
 
-Before submitting changes:
+Before submitting changes, run the same checks that GitHub Actions runs on every pull request:
 
 ```bash
-make check
+make pr-tests
 ```
 
-Please open an issue to discuss substantial changes or proposed features before submitting a pull request.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup, stacked pull requests with `gh stack`, and planning larger changes with OpenSpec.
 
 ## License
 
-License information will be added before the first public release.
+Dockchain is licensed under the [Apache License 2.0](LICENSE).
