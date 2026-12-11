@@ -36,6 +36,32 @@ if [ -f /etc/shells ] && ! grep -q "^$ZSH_PATH$" /etc/shells; then
     echo "$ZSH_PATH" | sudo tee -a /etc/shells > /dev/null
 fi
 
+# -----------------------------
+# OpenSpec (spec-driven planning for changes)
+# -----------------------------
+echo "🔹 Installing OpenSpec..."
+npm install -g "@fission-ai/openspec@^2" \
+    || echo "⚠️ OpenSpec install failed; run: npm install -g @fission-ai/openspec@^2"
+
+# -----------------------------
+# gh stack (stacked pull requests)
+# -----------------------------
+# Needs GitHub authentication. If you are not signed in yet, run
+# `gh auth login` and then `gh extension install github/gh-stack`.
+echo "🔹 Installing the gh stack extension..."
+if gh auth status >/dev/null 2>&1; then
+    gh extension install github/gh-stack \
+        || echo "⚠️ gh stack install failed; run: gh extension install github/gh-stack"
+else
+    echo "⚠️ Not signed in to GitHub. Run: gh auth login && gh extension install github/gh-stack"
+fi
+
+# -----------------------------
+# Python dependencies and pre-commit hooks
+# -----------------------------
+echo "🔹 Installing Dockchain dependencies..."
+make install-deps || echo "⚠️ Dependency install failed; run: make install-deps"
+
 echo ""
 echo "✅ DevContainer setup complete!"
 echo ""
